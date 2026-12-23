@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- LibraryImport 소스 생성기에 필요하다. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- 실행 직후 몇 초간 CPU를 쓰는 백그라운드 재컴파일을 끈다. 측정값은 DESIGN D7에 있다. -->
+    <TieredCompilation>false</TieredCompilation>
+    <!-- 파일 설명으로 기록되며, Windows 알림에 앱 이름으로 표시된다. -->
+    <AssemblyTitle>Stopwatch</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <!-- 배포 파일을 하나로 유지하면서 오류 위치를 알 수 있게 한다. -->
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <!-- dotnet publish로 만드는 배포 파일: .NET 런타임을 포함한 실행 파일 하나. 비교 결과는 DESIGN D8에 있다. -->
+  <PropertyGroup>
+    <PublishSelfContained>true</PublishSelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- WPF 네이티브 DLL도 실행 파일에 넣는다. 처음 실행할 때 사용자 임시 폴더에 풀린다. -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <!-- WPF와 이름이 겹치는 타입(Application, Brush 등)의 모호성을 막는다. -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.otf" />
+    <Resource Include="Assets\app.ico" />
+    <!-- OFL 1.1에 따라 라이선스를 폰트와 함께 배포한다. -->
+    <Content Include="Assets\Fonts\LICENSE.txt" Link="Licenses\Pretendard-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

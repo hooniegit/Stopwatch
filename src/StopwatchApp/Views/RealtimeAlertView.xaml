@@ -1,0 +1,36 @@
+<UserControl x:Class="StopwatchApp.Views.RealtimeAlertView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             PreviewKeyDown="OnKeyDown">
+    <DockPanel>
+        <!-- 창이 작아도 항상 보이도록 스크롤 영역 밖에 둔다. -->
+        <StackPanel DockPanel.Dock="Bottom" MaxWidth="360" Margin="20,0,20,12">
+            <TextBlock x:Name="ErrorText" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Error}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                <Button Content="취소" Margin="0,0,8,0" Style="{StaticResource TextButton}" Click="OnCancelClick" />
+                <Button Content="저장" Style="{StaticResource TextButton}" Click="OnSaveClick" />
+            </StackPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel MaxWidth="360" Margin="20,8,20,4">
+            <CheckBox x:Name="EnabledBox" Content="알림 사용" />
+
+            <TextBlock Text="기준 시각" Margin="0,10,0,4" Foreground="{DynamicResource Brush.TextMuted}" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="DateBox" AutomationProperties.Name="기준 날짜" TextChanged="OnTextChanged" />
+                <TextBox x:Name="TimeBox" Grid.Column="2" AutomationProperties.Name="기준 시각" TextChanged="OnTextChanged" />
+            </Grid>
+            <TextBlock x:Name="ZoneHint" Style="{StaticResource HintText}" TextTrimming="CharacterEllipsis" />
+
+            <TextBlock Text="주기" Margin="0,8,0,4" Foreground="{DynamicResource Brush.TextMuted}" />
+            <TextBox x:Name="IntervalBox" AutomationProperties.Name="알림 주기" TextChanged="OnTextChanged" />
+            <TextBlock Style="{StaticResource HintText}" Text="분:초 또는 시:분:초 (10초~24시간)" />
+        </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

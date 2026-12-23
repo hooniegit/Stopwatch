@@ -1,0 +1,16 @@
+<Application x:Class="StopwatchApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- 첫 번째 사전은 ThemeService가 교체한다. 순서를 바꾸지 않는다. -->
+                <ResourceDictionary Source="/StopwatchApp;component/Themes/White.xaml" />
+                <ResourceDictionary Source="/StopwatchApp;component/Themes/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- FontFamily는 쉼표를 글꼴 구분자로 해석하므로 pack://application:,,, 형식을 쓰면 로드되지 않는다. -->
+            <FontFamily x:Key="Font.Default">/StopwatchApp;component/Assets/Fonts/#Pretendard</FontFamily>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
